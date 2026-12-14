@@ -1344,7 +1344,7 @@ void func4007()
 
 void func4008()
 {
-    if (var_shop004 != 0)
+    if (npc_f != 0)
     {
         giTalk("刘宝庆：当年我一心只想炼长生不老药，竟然鬼迷心窍，强逼怀着身孕的妻子投身丹炉……结果药未成，却罪孽累累，如今真是后悔莫及啊！", "");
     }
@@ -1378,7 +1378,7 @@ void func4008()
         giFlashOutBlack(2.0, true, true);
         giCameraRunSingle("001", true);
         giSetNpcVisible("4016", false);
-        var_shop004 = 1;
+        npc_f = 1;
         giFlushTailYAngle();
         giCameraAutoSeek(true);
         giCameraSetMode(0, true);
@@ -1470,9 +1470,9 @@ void func5001()
     giNpcPauseBeh("5001");
     giNpcFaceToCurrentPlayer("5001", true);
     giCurrentPlayerFaceToNpc("5001", true);
-    if (maze_var7 != 0)
+    if (var_shop007 != 0)
     {
-        if (maze_var7 != 1)
+        if (var_shop007 != 1)
         {
             giStartTradeSystem("shop007", "");
         }
@@ -1490,7 +1490,7 @@ void func5001()
                 giWait(2.0);
                 giAddPrescription(8158, true);
                 giWait(2.0);
-                maze_var7 = 2;
+                var_shop007 = 2;
             }
             giStartTradeSystem("shop007", "");
         }
@@ -1546,6 +1546,6 @@ void Buiness_Q11_5001()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        maze_var7 = 1;
+        var_shop007 = 1;
     }
 }

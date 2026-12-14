@@ -1068,7 +1068,7 @@ void func3001()
     int leader_player_id = 0;
 
     leader_player_id = giPlayerGetLeader();
-    if (giPlayerGetLeader() == 0 && global_mvar <= 100100 && global_mvar >= 70500 && npc_c == 0 /* 第二章 / 6-3-3.义结金兰 / 歇息一晚 */)
+    if (giPlayerGetLeader() == 0 && global_mvar <= 100100 && global_mvar >= 70500 && var_wu == 0 /* 第二章 / 6-3-3.义结金兰 / 歇息一晚 */)
     {
         giScriptMusicPlay("P23", 2, 0.0, 0.0);
         giMonsterStopPursuit();
@@ -1338,7 +1338,7 @@ void func3001()
         giPlayerCurrentSetVisible(true);
         giCameraSetMode(0, true);
         giTimeScript(180.0, "func9001");
-        npc_c = 1;
+        var_wu = 1;
         giPlayerUnLock();
         giShowSignpost();
         giPetShow(true);

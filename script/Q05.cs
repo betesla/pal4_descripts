@@ -132,7 +132,7 @@ void LL_001(int arg0)
         giSetNpcVisible("4084", false);
         giSetNpcVisible("4085", false);
     }
-    if (global_mvar >= 90100 || var_shop034 == 1 /* 第二章 / 5-3-3.三寒器 / 前往即墨 / 三件寒器 */)
+    if (global_mvar >= 90100 || npc_d == 1 /* 第二章 / 5-3-3.三寒器 / 前往即墨 / 三件寒器 */)
     {
         giSetNpcVisible("4029", true);
     }
@@ -1548,7 +1548,7 @@ void func4011()
 {
     giPlayerLock();
     giCurrentPlayerFaceToNpc("4011", true);
-    if (var_shop029 != 1)
+    if (var_shop037 != 1)
     {
         if (global_mvar >= 160100)
         {
@@ -1570,7 +1570,7 @@ void func4011()
     {
         giTalk("塔依夫：没错，就是我要娶狄丽拜尔！想当年，这播仙镇上多少好男儿争着想娶她？没想到她竟然嫁给一个中原来的男人！", "");
         giTalk("塔依夫：本来，这也没什么，可那男人一年到头出门在外，从没好好陪伴过狄丽拜尔！我就是看不下去！<colour red=255 green=187 blue=0 alpha=255>你帮我去跟她说</colour><dc0>，只要她愿意，我随时都能带她走！</dc0>", "");
-        var_shop029 = 2;
+        var_shop037 = 2;
     }
     giPlayerUnLock();
 }
@@ -2589,7 +2589,7 @@ void func4057()
     giNpcPauseBeh("4057");
     giNpcFaceToCurrentPlayer("4057", true);
     giCurrentPlayerFaceToNpc("4057", true);
-    if (var_shop007 != 1)
+    if (var_shop034 != 1)
     {
         if (global_mvar >= 161000 /* 第四章 / 9-6-2.死生悠茫 / 再往播仙镇 / 宗炼手记 */)
         {
@@ -2635,7 +2635,7 @@ void func4057()
             giTalk("夏拉：我家沙依木以前常给吉顺大叔捣蛋，这回赔偿他些银钱也是应该的，没想到他又退回来了，真是太客气啦！<colour red=255 green=187 blue=0 alpha=255>替我谢谢吉顺大叔</colour><dc0>！</dc0>", "");
             giPayMoney(200, true);
             giWait(2.0);
-            var_shop007 = 2;
+            var_shop034 = 2;
         }
     }
     giNpcResetDir("4057");
@@ -3130,7 +3130,7 @@ void func4090()
 
 void func4100()
 {
-    if (global_mvar < 70200 && var_shop034 == 0 /* 第二章 / 4-3-2.御剑逍遥 / 剑舞坪修行 */)
+    if (global_mvar < 70200 && npc_d == 0 /* 第二章 / 4-3-2.御剑逍遥 / 剑舞坪修行 */)
     {
         giPlayerLock();
         giCameraSetCollide(false);
@@ -3159,7 +3159,7 @@ void func4100()
         giPlayerEndAction(0);
         giWait(0.5);
         giFlashOutBlack(1.0, true, true);
-        var_shop034 = 1;
+        npc_d = 1;
         giFlushTailYAngle();
         giCameraAutoSeek(true);
         giCameraSetMode(0, true);
@@ -3186,9 +3186,9 @@ void func5002()
     giNpcPauseBeh("4028");
     giNpcFaceToCurrentPlayer("4028", true);
     giCurrentPlayerFaceToNpc("4028", true);
-    if (var_shop007 != 0)
+    if (var_shop034 != 0)
     {
-        if (var_shop007 != 2)
+        if (var_shop034 != 2)
         {
             giStartTradeSystem("shop034", "");
         }
@@ -3199,7 +3199,7 @@ void func5002()
             giWait(2.0);
             giAddProperty(3021, 30, true);
             giWait(2.0);
-            var_shop007 = 3;
+            var_shop034 = 3;
             giStartTradeSystem("shop034", "");
         }
     }
@@ -3246,9 +3246,9 @@ void func5005()
     giNpcPauseBeh("4009");
     giNpcFaceToCurrentPlayer("4009", true);
     giCurrentPlayerFaceToNpc("4009", true);
-    if (var_shop029 != 0)
+    if (var_shop037 != 0)
     {
-        if (var_shop029 != 2)
+        if (var_shop037 != 2)
         {
             giShowInnDialog(false);
             local_4 = giGetInnDialogResult();
@@ -3280,7 +3280,7 @@ void func5005()
             giTalk("狄丽拜尔：谢谢你帮我这个忙，这件衣裳给你，送给喜欢的姑娘吧！塔依夫的事情，我自己去找他说就行。", "");
             giAddEquipment(3613, true);
             giWait(2.0);
-            var_shop029 = 3;
+            var_shop037 = 3;
             giShowInnDialog(false);
             local_2 = giGetInnDialogResult();
             local_3 = giGetMoney();
@@ -3391,7 +3391,7 @@ void Buiness_Q05_5002()
     {
         giAddMoney(200, true);
         giWait(2.0);
-        var_shop007 = 1;
+        var_shop034 = 1;
     }
 }
 
@@ -3403,6 +3403,6 @@ void Buiness_Q05_5005()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        var_shop029 = 1;
+        var_shop037 = 1;
     }
 }

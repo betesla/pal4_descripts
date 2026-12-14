@@ -2395,9 +2395,9 @@ void func5002()
     giNpcPauseBeh("5002");
     giNpcFaceToCurrentPlayer("5002", true);
     giCurrentPlayerFaceToNpc("5002", true);
-    if (maze_var5 != 0)
+    if (var_shop006 != 0)
     {
-        if (maze_var5 != 1)
+        if (var_shop006 != 1)
         {
             giStartTradeSystem("shop016", "");
         }
@@ -2415,7 +2415,7 @@ void func5002()
                 giWait(2.0);
                 giAddEquipment(3688, true);
                 giWait(2.0);
-                maze_var5 = 2;
+                var_shop006 = 2;
             }
             giStartTradeSystem("shop016", "");
         }
@@ -2438,9 +2438,9 @@ void func5003()
     giNpcPauseBeh("5003");
     giNpcFaceToCurrentPlayer("5003", true);
     giCurrentPlayerFaceToNpc("5003", true);
-    if (maze_var6 != 0)
+    if (var_shop027 != 0)
     {
-        if (maze_var6 != 1)
+        if (var_shop027 != 1)
         {
             giStartTradeSystem("shop027", "");
         }
@@ -2458,7 +2458,7 @@ void func5003()
                 gi2DSoundPlay("WA06", 1);
                 giShowHint("开启新交易品", 0.5, 0.15);
                 giWait(2.0);
-                maze_var6 = 2;
+                var_shop027 = 2;
             }
             giStartTradeSystem("shop027", "");
         }
@@ -2503,7 +2503,7 @@ void Buiness_Q10_5002()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        maze_var5 = 1;
+        var_shop006 = 1;
     }
 }
 
@@ -2515,6 +2515,6 @@ void Buiness_Q10_5003()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        maze_var6 = 1;
+        var_shop027 = 1;
     }
 }

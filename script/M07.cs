@@ -44,9 +44,9 @@ void M07_4_init()
         giSetObjectVisible("entrance3", false);
         giArenaReadyRestore();
     }
-    if (global_mvar < 50100 || var_mo < 1 /* 离开王墓 */)
+    if (global_mvar < 50100 || maze_var6 < 1 /* 离开王墓 */)
     {
-        if (global_mvar < 41000 || var_mo != 0 /* 第一章 / 3-2-3.风水惊变 / 进入秘道 */)
+        if (global_mvar < 41000 || maze_var6 != 0 /* 第一章 / 3-2-3.风水惊变 / 进入秘道 */)
         {
             giArenaReadyRestore();
         }
@@ -82,7 +82,7 @@ void M07_6_init()
         giSetObjectVisible("MO002", true);
         giArenaReadyRestore();
     }
-    if (var_mo == 1)
+    if (maze_var6 == 1)
     {
         giArenaReadyRestore();
         giEventVolumeVisible("wall01", false);
@@ -103,7 +103,7 @@ void M07_8_init()
 
 void M07_9_init()
 {
-    if (var_zhu != 2)
+    if (var_yan != 2)
     {
         giTimeScript(180.0, "func9001");
         giArenaReadyRestore();
@@ -150,7 +150,7 @@ void EarthBall()
 
     if (global_mvar >= 41000 /* 第一章 / 3-2-3.风水惊变 / 进入秘道 */)
     {
-        if (global_mvar < 51000 || var_mo < 1)
+        if (global_mvar < 51000 || maze_var6 < 1)
         {
             leader_player_id = giPlayerGetLeader();
             giShowHint("现在不可使用土灵珠", 0.5, 0.15);
@@ -464,7 +464,7 @@ void func1026()
 
 void func1027()
 {
-    if (var_zhu != 2)
+    if (var_yan != 2)
     {
         giArenaLoad("M07", "9", "", true);
         giPlayerCurrentSetPos(-865.6, 262.5, 860.8);
@@ -1854,7 +1854,7 @@ void func2004()
         giPlayerSetVisible(1, false);
         giPlayerSetVisible(2, false);
         giIMMEnd();
-        var_mo = 0;
+        maze_var6 = 0;
         giPlayerCurrentSetVisible(true);
         giCameraSetCollide(true);
         giCameraAutoSeek(true);
@@ -2038,7 +2038,7 @@ void func2005()
 
 void func3001()
 {
-    if (var_zhu == 2)
+    if (var_yan == 2)
     {
         giPlayerLock();
         giFlashOutBlack(1.5, true, true);
@@ -2384,7 +2384,7 @@ void func3001()
         giPlayerSetVisible(1, false);
         giSetObjectVisible("save1", true);
         giIMMEnd();
-        var_zhu = 3;
+        var_yan = 3;
         giCameraSetCollide(true);
         giCameraAutoSeek(true);
         giPlayerCurrentSetVisible(true);
@@ -2512,9 +2512,9 @@ void func7004()
 {
     int puzzle_game_result = 0;
 
-    if (var_mo != 0)
+    if (maze_var6 != 0)
     {
-        if (var_mo != 2)
+        if (maze_var6 != 2)
         {
             gi2DSoundPlay("wa03", 1);
             giShowHint("机关已经开启", 0.5, 0.15);
@@ -2525,7 +2525,7 @@ void func7004()
             giGOMTouch("dy");
             giGOMTouch("NO006");
             giEventVolumeVisible("wall01", false);
-            var_mo = 1;
+            maze_var6 = 1;
             giIMMEnd();
         }
     }
@@ -2542,7 +2542,7 @@ void func7004()
         }
         else
         {
-            var_mo = 1;
+            maze_var6 = 1;
             giWait(0.3);
             giCameraPrepare("viewNO006");
             giCameraRunSingle("viewNO006_1", true);
@@ -2582,7 +2582,7 @@ void func7005()
     giGOBMovment("dy", 5.0, 4.3, 240.4, -10.0, false);
     giGOBMovment("NO006", 5.0, 2.0, 96.0, -5.9, false);
     giPlayerCurrentMovment(5.0, 28.2, 59.4, -7.6, false);
-    var_mo = 2;
+    maze_var6 = 2;
     giWait(5.0);
     gi2DSoundStop();
     func1023();

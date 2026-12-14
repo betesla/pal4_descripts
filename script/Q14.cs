@@ -3757,9 +3757,9 @@ void func5001()
     giPlayerLock();
     giNpcPauseBeh("4018");
     giCurrentPlayerFaceToNpc("4018", true);
-    if (maze_var9 != 0)
+    if (var_shop009 != 0)
     {
-        if (maze_var9 != 1)
+        if (var_shop009 != 1)
         {
             giStartTradeSystem("shop009", "");
         }
@@ -3776,7 +3776,7 @@ void func5001()
                 giWait(2.0);
                 giAddProperty(3168, 4, true);
                 giWait(2.0);
-                maze_var9 = 2;
+                var_shop009 = 2;
             }
             giStartTradeSystem("shop009", "");
         }
@@ -3804,9 +3804,9 @@ void func5003()
     giPlayerLock();
     giNpcPauseBeh("4008");
     giCurrentPlayerFaceToNpc("4008", true);
-    if (maze_var10 != 0)
+    if (var_shop030 != 0)
     {
-        if (maze_var10 != 1)
+        if (var_shop030 != 1)
         {
             giStartTradeSystem("shop030", "");
         }
@@ -3816,7 +3816,7 @@ void func5003()
             {
                 giTalk("溪玉幻：是炼火珠？不错、不错，没想到还有人会帮我们貘……", "");
                 giTalk("溪玉幻：这几种新的注灵方法是我自创的，现在告诉你，算是报答你对我们这么好。", "");
-                maze_var10 = 2;
+                var_shop030 = 2;
                 giDelProperty(3219, 1, true);
                 giWait(2.0);
                 giAddPrescription(8161, true);
@@ -3855,7 +3855,7 @@ void Buiness_Q14_5001()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        maze_var9 = 1;
+        var_shop009 = 1;
     }
 }
 
@@ -3867,7 +3867,7 @@ void Buiness_Q14_5003()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        maze_var10 = 1;
+        var_shop030 = 1;
     }
 }
 

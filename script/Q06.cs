@@ -5,7 +5,7 @@ void Q06_Q06Q_init()
 {
     func7500();
     LL_001(global_mvar);
-    if (global_mvar < 101400 && npc_b == 1 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
+    if (global_mvar < 101400 && var_xia == 1 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
     {
         giNpcSetPos("SN001", 7672.3, -1387.9, -8071.3);
         giNpcSetAng("SN001", 74.0);
@@ -125,7 +125,7 @@ void Q06_Q06QY_init()
     {
         giSetObjectVisible("entrance3", false);
     }
-    if (global_mvar != 80600 || npc_b != 0 /* 第二章 / 5-2-2.心事难明 / 再去禁地 */)
+    if (global_mvar != 80600 || var_xia != 0 /* 第二章 / 5-2-2.心事难明 / 再去禁地 */)
     {
         giArenaReadyRestore();
     }
@@ -165,7 +165,7 @@ void Q06_Q06J_init()
     {
         giSetObjectVisible("entrance2", true);
     }
-    if (global_mvar > 120400 || var_shop024 == 1 /* 第三章 / 7-4-2.仙妖乱 / 兄弟话别 */)
+    if (global_mvar > 120400 || npc_g == 1 /* 第三章 / 7-4-2.仙妖乱 / 兄弟话别 */)
     {
         giSetNpcVisible("4022", false);
     }
@@ -319,7 +319,7 @@ void func1008()
 
 void func1009()
 {
-    if (global_mvar < 70500 || global_mvar >= 101400 || npc_c != 2 /* 第二章 / 4-3-4.御剑逍遥 / 东南荒漠 / 修仙习剑 */)
+    if (global_mvar < 70500 || global_mvar >= 101400 || var_wu != 2 /* 第二章 / 4-3-4.御剑逍遥 / 东南荒漠 / 修仙习剑 */)
     {
         giArenaLoad("Q06", "QN05", "", true);
         giPlayerCurrentSetPos(-56.2, 0.3, 108.9);
@@ -9460,9 +9460,9 @@ void func2105()
 
 void func3001()
 {
-    if (global_mvar < 91400 || global_mvar > 101400 || npc_d != 0 /* 第二章 / 6-3-2.义结金兰 / 离开禁地 / 结拜兄弟 */)
+    if (global_mvar < 91400 || global_mvar > 101400 || var_feng != 0 /* 第二章 / 6-3-2.义结金兰 / 离开禁地 / 结拜兄弟 */)
     {
-        if (global_mvar <= 101400 && global_mvar >= 91400 && npc_d != 0 && npc_d == 2 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
+        if (global_mvar <= 101400 && global_mvar >= 91400 && var_feng != 0 && var_feng == 2 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
         {
             giPlayerLock();
             giScriptMusicPlay("P27", 2, 0.0, 0.0);
@@ -9541,7 +9541,7 @@ void func3001()
             giSetObjectVisible("feng-02", false);
             giWait(0.2);
             giFlashOutBlack(1.5, true, true);
-            npc_d = 3;
+            var_feng = 3;
             giArenaLoad("Q06", "Q06Q", "", true);
             giPlayerCurrentSetPos(15184.6, 128.2, -3331.9);
             giPlayerCurrentSetAng(160.0);
@@ -9634,7 +9634,7 @@ void func3001()
         giFlashOutBlack(1.5, true, true);
         giCameraRunSingle("005", true);
         giIMMBegin();
-        npc_d = 1;
+        var_feng = 1;
         giPlayerSetPos(0, 1077.0, 67.0, 359.0);
         giPlayerSetAng(0, 200.0);
         giCameraSetMode(5, true);
@@ -9649,7 +9649,7 @@ void func3001()
 
 void func3002()
 {
-    if (global_mvar == 80600 && npc_b == 0 /* 第二章 / 5-2-2.心事难明 / 再去禁地 */)
+    if (global_mvar == 80600 && var_xia == 0 /* 第二章 / 5-2-2.心事难明 / 再去禁地 */)
     {
         giPlayerLock();
         giScriptMusicPlay("P23", 2, 0.0, 0.0);
@@ -9805,7 +9805,7 @@ void func3002()
         giWait(0.5);
         giPlayerDoAction(0, "J14", 1, true);
         giFlashOutBlack(1.5, true, true);
-        npc_b = 1;
+        var_xia = 1;
         giSetNpcVisible("SN001", false);
         giPlayerSetVisible(0, false);
         giPlayerCurrentSetVisible(true);
@@ -9820,7 +9820,7 @@ void func3002()
 
 void func3003()
 {
-    if (global_mvar < 101400 && npc_b == 1 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
+    if (global_mvar < 101400 && var_xia == 1 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
     {
         giPlayerLock();
         giSetObjectVisible("Jsound050", false);
@@ -9986,7 +9986,7 @@ void func3003()
         giTalk("柳梦璃：嗯，云叔说的也对～", "");
         giNpcEndAction("SN002", true);
         giFlashOutBlack(1.5, true, true);
-        npc_b = 2;
+        var_xia = 2;
         giSetNpcVisible("SN002", false);
         giSetObjectVisible("title04", true);
         giPlayerSetVisible(0, false);
@@ -10004,7 +10004,7 @@ void func3003()
 
 void func3004()
 {
-    if (global_mvar < 101400 && global_mvar >= 70500 && npc_c == 1 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
+    if (global_mvar < 101400 && global_mvar >= 70500 && var_wu == 1 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
     {
         giPlayerLock();
         giScriptMusicPlay("P23", 2, 0.0, 0.0);
@@ -10294,7 +10294,7 @@ void func3004()
         giTalk("云天河：（……话是这么说没错，但说完后感觉……好后悔……）", "");
         giPlayerEndAction(0);
         giFlashOutBlack(1.5, true, true);
-        npc_c = 2;
+        var_wu = 2;
         giNpcSetEmotion("SN005", "339_zc");
         giSetObjectVisible("title12", true);
         giPlayerSetVisible(0, false);
@@ -10311,7 +10311,7 @@ void func3004()
 
 void func3005()
 {
-    if (global_mvar < 101400 && global_mvar >= 70500 && npc_c == 2 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
+    if (global_mvar < 101400 && global_mvar >= 70500 && var_wu == 2 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
     {
         giPlayerLock();
         giScriptMusicPlay("P23", 2, 0.0, 0.0);
@@ -10545,7 +10545,7 @@ void func3005()
         giSetObjectVisible("SO004", false);
         giSetObjectVisible("SO005", false);
         giIMMEnd();
-        npc_c = 3;
+        var_wu = 3;
         giCameraSetMode(3, true);
         giCameraSeekToPlayer();
         giFlashInBlack(1.5, true);
@@ -10558,7 +10558,7 @@ void func3005()
 
 void func3006()
 {
-    if (global_mvar <= 101400 && global_mvar >= 90100 && var_zhu == 3 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
+    if (global_mvar <= 101400 && global_mvar >= 90100 && var_yan == 3 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
     {
         giPlayerLock();
         giArenaLoad("Q06", "QN03", "", true);
@@ -10687,7 +10687,7 @@ void func3006()
         giTalk("夙瑶：……满座衣冠犹胜雪，更无一人是知音……", "");
         giWait(2.0);
         giFlashOutBlack(2.5, true, true);
-        var_zhu = 4;
+        var_yan = 4;
         giArenaLoad("Q06", "Q06Q", "", true);
         giPlayerCurrentSetPos(11908.7, -1669.7, -10743.2);
         giPlayerCurrentSetAng(170.0);
@@ -12658,7 +12658,7 @@ void func4055()
 
 void func4100()
 {
-    if (global_mvar <= 120400 && var_shop024 == 0 /* 第三章 / 7-4-2.仙妖乱 / 兄弟话别 */)
+    if (global_mvar <= 120400 && npc_g == 0 /* 第三章 / 7-4-2.仙妖乱 / 兄弟话别 */)
     {
         giPlayerLock();
         giCameraSetCollide(false);
@@ -12686,7 +12686,7 @@ void func4100()
         giNpcWalkTo("4022", -192.6, -7.1, -19.4, false);
         giWait(2.0);
         giFlashOutBlack(1.0, true, true);
-        var_shop024 = 1;
+        npc_g = 1;
         giNpcEndMove("4022");
         giSetNpcVisible("4022", false);
         giSetNpcVisible("4023", false);
@@ -12704,9 +12704,9 @@ void func5001()
     giNpcPauseBeh("4048");
     giNpcFaceToCurrentPlayer("4048", true);
     giCurrentPlayerFaceToNpc("4048", true);
-    if (var_shop009 != 0)
+    if (var_shop004 != 0)
     {
-        if (var_shop009 != 1)
+        if (var_shop004 != 1)
         {
             giStartTradeSystem("shop004", "");
         }
@@ -12717,7 +12717,7 @@ void func5001()
                 giTalk("虚合：哈哈，《钉耙秘笈》！真是太好啦！师侄你为寻此物，想必是费了一番功夫吧？日后若需什么灵丹妙药，便到龙芽道丹来看看，师叔我定然不会亏待于你！", "");
                 giDelProperty(3066, 1, true);
                 giWait(2.0);
-                var_shop009 = 2;
+                var_shop004 = 2;
                 gi2DSoundPlay("WA06", 1);
                 giShowHint("开启新交易品", 0.5, 0.15);
                 giWait(2.0);
@@ -12776,9 +12776,9 @@ void func5005()
     giNpcPauseBeh("4057");
     giNpcFaceToCurrentPlayer("4057", true);
     giCurrentPlayerFaceToNpc("4057", true);
-    if (var_shop030 != 0)
+    if (var_shop024 != 0)
     {
-        if (var_shop030 != 1)
+        if (var_shop024 != 1)
         {
             giStartTradeSystem("shop024", "");
         }
@@ -12801,7 +12801,7 @@ void func5005()
                 giWait(2.0);
                 giAddPrescription(8156, true);
                 giWait(2.0);
-                var_shop030 = 2;
+                var_shop024 = 2;
                 giWait(2.0);
             }
             giStartTradeSystem("shop024", "");
@@ -12824,7 +12824,7 @@ void Buiness_Q06_5001()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        var_shop009 = 1;
+        var_shop004 = 1;
     }
 }
 
@@ -12836,7 +12836,7 @@ void Buiness_Q06_5005()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        var_shop030 = 1;
+        var_shop024 = 1;
     }
 }
 

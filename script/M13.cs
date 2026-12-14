@@ -10,15 +10,15 @@ void M13_1_init()
         giSetNpcVisible("MN009", false);
         giSetNpcVisible("MN010", false);
     }
-    if (global_mvar <= 140100 && npc_e == 1 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
+    if (global_mvar <= 140100 && var_zi == 1 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
     {
         func3001();
     }
-    if (npc_g == 2)
+    if (var_ming == 2)
     {
         func3002();
     }
-    if ((global_mvar < 120100 && global_mvar >= 100200 || global_mvar < 91300 && global_mvar >= 90100) && npc_g == 4 /* 第二章 / 7-2-3.相争难休 / 送寒器回琼华 */)
+    if ((global_mvar < 120100 && global_mvar >= 100200 || global_mvar < 91300 && global_mvar >= 90100) && var_ming == 4 /* 第二章 / 7-2-3.相争难休 / 送寒器回琼华 */)
     {
         giSetObjectVisible("SO003", true);
         giSetObjectVisible("SO002", true);
@@ -886,7 +886,7 @@ void func2002()
 
 void func3001()
 {
-    if (global_mvar <= 140100 && npc_e == 1 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
+    if (global_mvar <= 140100 && var_zi == 1 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
     {
         giMonsterStopPursuit();
         giTimeScriptTerminate();
@@ -1125,7 +1125,7 @@ void func3001()
         giPlayerSetVisible(1, false);
         giSetNpcVisible("SN002", false);
         giSetNpcVisible("SN003", false);
-        npc_e = 2;
+        var_zi = 2;
         giArenaLoad("Q09", "Q09", "", true);
     }
 }
@@ -1252,13 +1252,13 @@ void func3002()
     giSetNpcVisible("SN007", false);
     giPlayerSetVisible(2, false);
     giSetObjectVisible("save1", true);
-    npc_g = 3;
+    var_ming = 3;
     giArenaLoad("Q04", "CN22", "", true);
 }
 
 void func3003()
 {
-    if ((global_mvar < 120100 && global_mvar >= 100200 || global_mvar < 91300 && global_mvar >= 90100) && npc_g == 4 /* 第二章 / 7-2-3.相争难休 / 送寒器回琼华 */)
+    if ((global_mvar < 120100 && global_mvar >= 100200 || global_mvar < 91300 && global_mvar >= 90100) && var_ming == 4 /* 第二章 / 7-2-3.相争难休 / 送寒器回琼华 */)
     {
         giPlayerLock();
         giMonsterStopPursuit();
@@ -1729,7 +1729,7 @@ void func3003()
         giCameraSetCollide(true);
         giCameraAutoSeek(true);
         giCameraSetMode(5, true);
-        npc_g = 5;
+        var_ming = 5;
         giShowSignpost();
         giIMMEnd();
         giTimeScript(180.0, "func9001");
@@ -1749,9 +1749,9 @@ void func7001()
 
     giPlayerLock();
     giIMMBegin();
-    var_wu = giPlayerCurrentGetPosX();
-    var_feng = giPlayerCurrentGetPosY();
-    var_zi = giPlayerCurrentGetPosZ();
+    maze_var3 = giPlayerCurrentGetPosX();
+    maze_var4 = giPlayerCurrentGetPosY();
+    maze_var5 = giPlayerCurrentGetPosZ();
     giIMMEnd();
     giCGEffPlay(9);
     giWait(1.5);
@@ -1820,7 +1820,7 @@ void func7002()
         giWait(1.0);
         giFlashOutWhite(1.5, true, true);
         giIMMBegin();
-        giPlayerCurrentSetPos(var_wu, var_feng, var_zi);
+        giPlayerCurrentSetPos(maze_var3, maze_var4, maze_var5);
         random_1_360 = giGetRandnum(1, 360);
         giPlayerCurrentSetAng(random_1_360);
         giCameraSetMode(5, true);

@@ -349,11 +349,11 @@ void func7001()
     puzzle_game_result = giGetPuzzleGameResult();
     if (giGetPuzzleGameResult() <= 0)
     {
-        var_ming = var_ming + 1;
-        if (var_ming >= 2)
+        maze_var7 = maze_var7 + 1;
+        if (maze_var7 >= 2)
         {
             giOBJBlendOut("tomb01", 1.5, true);
-            var_ming = 0;
+            maze_var7 = 0;
             giEffectPlayWithCurrentPlayer("H_191", 1);
             gi2DSoundPlay("we043", 1);
             giWait(2.5);
@@ -383,11 +383,11 @@ void func7002()
     puzzle_game_result = giGetPuzzleGameResult();
     if (giGetPuzzleGameResult() <= 0)
     {
-        var_ming = var_ming + 1;
-        if (var_ming >= 2)
+        maze_var7 = maze_var7 + 1;
+        if (maze_var7 >= 2)
         {
             giOBJBlendOut("tomb02", 1.5, true);
-            var_ming = 0;
+            maze_var7 = 0;
             giEffectPlayWithCurrentPlayer("H_191", 1);
             gi2DSoundPlay("we043", 1);
             giWait(2.5);
@@ -417,11 +417,11 @@ void func7003()
     puzzle_game_result = giGetPuzzleGameResult();
     if (giGetPuzzleGameResult() <= 0)
     {
-        var_ming = var_ming + 1;
-        if (var_ming >= 2)
+        maze_var7 = maze_var7 + 1;
+        if (maze_var7 >= 2)
         {
             giOBJBlendOut("tomb03", 1.5, true);
-            var_ming = 0;
+            maze_var7 = 0;
             giEffectPlayWithCurrentPlayer("H_191", 1);
             gi2DSoundPlay("we043", 1);
             giWait(2.5);

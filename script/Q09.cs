@@ -25,7 +25,7 @@ void Q09_Q09_init()
     {
         func2002();
     }
-    if (global_mvar <= 140100 && npc_e == 2 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
+    if (global_mvar <= 140100 && var_zi == 2 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
     {
         func3001();
     }
@@ -473,7 +473,7 @@ void func1035()
                 giShowWorldMap();
             }
         }
-        else if (global_mvar > 140100 || npc_e != 1 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
+        else if (global_mvar > 140100 || var_zi != 1 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
         {
             giArenaLoad("M13", "1", "", true);
             giPlayerCurrentSetPos(-1995.0, -182.0, 4668.0);
@@ -1643,7 +1643,7 @@ void func2007()
 
 void func3001()
 {
-    if (global_mvar <= 140100 && npc_e == 2 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
+    if (global_mvar <= 140100 && var_zi == 2 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
     {
         giPlayerLock();
         giScriptMusicPlay("P35", 2, 0.0, 0.0);
@@ -1790,7 +1790,7 @@ void func3001()
         giSetNpcVisible("4032", true);
         giSetNpcVisible("4031", true);
         giCameraSetMode(0, true);
-        npc_e = 3;
+        var_zi = 3;
         giAddPlayerFavor(0, 3, 20);
         giAddPlayerFavor(1, 3, 15);
         giScriptMusicStop(1, 2.5);
@@ -2028,7 +2028,7 @@ void func4008()
         giRandTalk();
         giRandTalkRelease();
     }
-    else if (var_shop037 != 0)
+    else if (npc_e != 0)
     {
         giNpcFaceToCurrentPlayer("4008", true);
         giCurrentPlayerFaceToNpc("4008", true);
@@ -2068,7 +2068,7 @@ void func4008()
         giFlashOutBlack(1.0, true, true);
         giSetNpcVisible("4200", false);
         giSetNpcVisible("4037", true);
-        var_shop037 = 1;
+        npc_e = 1;
         giFlushTailYAngle();
         giCameraAutoSeek(true);
         giCameraSetMode(0, true);
@@ -2463,7 +2463,7 @@ void func4019()
     giNpcPauseBeh("4019");
     giNpcFaceToCurrentPlayer("4019", true);
     giCurrentPlayerFaceToNpc("4019", true);
-    if (maze_var4 != 1)
+    if (var_shop026 != 1)
     {
         giRandTalkRelease();
         if (global_mvar >= 131300 /* 第三章 / 8-3-1.心愿 / 前去封神陵 */)
@@ -2488,7 +2488,7 @@ void func4019()
     else
     {
         giTalk("李秀华：这、发带……是我留在方大哥铺子里的……我想送给方大哥，可是我一个女孩子家，怎么好意思嘛～你、<colour red=255 green=187 blue=0 alpha=255>你帮我去告诉方大哥</colour><dc0>，发带他自己留着用就好了，我、我改天再去看他……</dc0>", "");
-        maze_var4 = 2;
+        var_shop026 = 2;
     }
     giNpcResetDir("4019");
     giNpcResumeBeh("4019");
@@ -2829,7 +2829,7 @@ void func4031()
     giNpcPauseBeh("4031");
     giNpcFaceToCurrentPlayer("4031", true);
     giCurrentPlayerFaceToNpc("4031", true);
-    if (maze_var3 != 1)
+    if (var_shop035 != 1)
     {
         if (global_mvar >= 131300 /* 第三章 / 8-3-1.心愿 / 前去封神陵 */)
         {
@@ -2868,7 +2868,7 @@ void func4031()
             giDelProperty(3255, 1, true);
             giWait(2.0);
             giTalk("任老爹：嗯～不错、不错～<colour red=255 green=187 blue=0 alpha=255>替我告诉宋老板</colour><dc0>，就说绿豆糕的味道特别好，别的嘛，就不怎么样了。</dc0>", "");
-            maze_var3 = 2;
+            var_shop035 = 2;
         }
     }
     giNpcResetDir("4031");
@@ -2882,7 +2882,7 @@ void func4032()
     giNpcPauseBeh("4032");
     giNpcFaceToCurrentPlayer("4032", true);
     giCurrentPlayerFaceToNpc("4032", true);
-    if (var_shop006 != 1)
+    if (var_shop021 != 1)
     {
         if (global_mvar >= 131300 /* 第三章 / 8-3-1.心愿 / 前去封神陵 */)
         {
@@ -2901,7 +2901,7 @@ void func4032()
     {
         giTalk("张艳：你是说，这块石头是刘大哥让你带来的？他还是这样，把铸剑用的矿石当宝贝，可惜我一点都不懂呢……", "");
         giTalk("张艳：<colour red=255 green=187 blue=0 alpha=255>如果你再去寿阳，就帮我告诉刘大哥</colour><dc0>，他喜欢寿阳城外巢湖的水，我却只爱即墨的海，这块石头，还是送给懂得欣赏它们的人吧……</dc0>", "");
-        var_shop006 = 2;
+        var_shop021 = 2;
     }
     giNpcResetDir("4032");
     giNpcResumeBeh("4032");
@@ -3020,9 +3020,9 @@ void func5001()
     giNpcPauseBeh("5001");
     giNpcFaceToCurrentPlayer("5001", true);
     giCurrentPlayerFaceToNpc("5001", true);
-    if (maze_var3 != 0)
+    if (var_shop035 != 0)
     {
-        if (maze_var3 != 2)
+        if (var_shop035 != 2)
         {
             giStartTradeSystem("shop035", "");
         }
@@ -3033,7 +3033,7 @@ void func5001()
             giWait(2.0);
             giAddProperty(3016, 30, true);
             giWait(2.0);
-            maze_var3 = 3;
+            var_shop035 = 3;
             giStartTradeSystem("shop035", "");
         }
     }
@@ -3052,9 +3052,9 @@ void func5002()
     giNpcPauseBeh("5002");
     giNpcFaceToCurrentPlayer("5002", true);
     giCurrentPlayerFaceToNpc("5002", true);
-    if (maze_var4 != 0)
+    if (var_shop026 != 0)
     {
-        if (maze_var4 != 2)
+        if (var_shop026 != 2)
         {
             giStartTradeSystem("shop026", "");
         }
@@ -3065,7 +3065,7 @@ void func5002()
             giWait(2.0);
             giAddPrescription(8157, true);
             giWait(2.0);
-            maze_var4 = 3;
+            var_shop026 = 3;
             giStartTradeSystem("shop026", "");
         }
     }
@@ -3084,9 +3084,9 @@ void func5003()
     giNpcPauseBeh("5003");
     giNpcFaceToCurrentPlayer("5003", true);
     giCurrentPlayerFaceToNpc("5003", true);
-    if (maze_var2 != 0)
+    if (var_shop005 != 0)
     {
-        if (maze_var2 != 1)
+        if (var_shop005 != 1)
         {
             giStartTradeSystem("shop005", "");
         }
@@ -3101,7 +3101,7 @@ void func5003()
                 giWait(2.0);
                 giAddProperty(3003, 10, true);
                 giWait(2.0);
-                maze_var2 = 2;
+                var_shop005 = 2;
             }
             giStartTradeSystem("shop005", "");
         }
@@ -3174,7 +3174,7 @@ void Buiness_Q09_5001()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        maze_var3 = 1;
+        var_shop035 = 1;
         giAddProperty(3255, 1, true);
         giWait(2.0);
     }
@@ -3188,7 +3188,7 @@ void Buiness_Q09_5002()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        maze_var4 = 1;
+        var_shop026 = 1;
     }
 }
 
@@ -3200,6 +3200,6 @@ void Buiness_Q09_5003()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        maze_var2 = 1;
+        var_shop005 = 1;
     }
 }

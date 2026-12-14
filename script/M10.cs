@@ -1406,9 +1406,6 @@ void func7001()
 void func7002()
 {
     int property_3253_count = 0;
-    string local_7 = "";
-    string local_8 = "";
-    string local_9 = "";
 
     giPlayerLock();
     giPauseUiTimer();
@@ -1439,7 +1436,7 @@ void func7002()
         giWait(1.0);
         giPlayerCurrentDoAction("C07", -1, true);
         giDelProperty(3253, property_3253_count, true);
-        var_xia = var_xia;
+        maze_var2 = maze_var2 + property_3253_count;
         giPlayerCurrentEndAction();
         giWait(0.5);
         giCameraPrepare("viewContainer");
@@ -1452,17 +1449,10 @@ void func7002()
         giCameraAutoSeek(true);
         giCameraSeekToPlayer();
         giIMMEnd();
-        if (var_xia < 99)
+        if (maze_var2 < 99)
         {
-            local_7 = "酒仙翁：还少";
-            local_9 = func7006(var_xia);
-            local_8 = local_9;
-            local_9 = local_9;
-            local_7 = "酒仙翁：还少" + local_9;
-            local_7 = "酒仙翁：还少" + local_9 + "坛酒。";
             giSetPortrait("B07A", true);
-            local_9 = "酒仙翁：还少" + local_9 + "坛酒。";
-            giTalk("酒仙翁：还少" + local_9 + "坛酒。", "");
+            giTalk("酒仙翁：还少" + func7006(99 - maze_var2) + "坛酒。", "");
             giIMMBegin();
             giCameraSetMode(5, true);
             giCameraAutoSeek(true);
@@ -1520,45 +1510,27 @@ void func7005()
     giIMMEnd();
 }
 
+string WineTrialDigitName(int digit)
+{
+    if (digit == 1) return "一";
+    if (digit == 2) return "二";
+    if (digit == 3) return "三";
+    if (digit == 4) return "四";
+    if (digit == 5) return "五";
+    if (digit == 6) return "六";
+    if (digit == 7) return "七";
+    if (digit == 8) return "八";
+    if (digit == 9) return "九";
+    return "";
+}
+
 string func7006(int arg0)
 {
-    // typed_typeinfo_hints: primary=array<string>; extras=[int]
-    // prototype_hint: array<string> func7006(int)
-    string local_3 = "";
-    string local_4 = "";
-    int local_5 = 0;
-
-    if ((arg0 / 10) > 9)
-    {
-        local_3 = "";
-    }
-    else if (local_5 >= 1)
-    {
-        local_3 = "一";
-    }
-    if ((arg0 % 10) > 9)
-    {
-        local_4 = "";
-    }
-    else if (local_5 >= 1)
-    {
-        local_4 = "一";
-    }
-    if ((arg0 / 10) != 0)
-    {
-        if ((arg0 / 10) != 1)
-        {
-            return local_3 + "十" + local_4;
-        }
-        else
-        {
-            return "十" + local_4;
-        }
-    }
-    else
-    {
-        return local_4;
-    }
+    int tens = arg0 / 10;
+    string ones = WineTrialDigitName(arg0 % 10);
+    if (tens == 0) return ones;
+    if (tens == 1) return "十" + ones;
+    return WineTrialDigitName(tens) + "十" + ones;
 }
 
 void func7007()
@@ -1764,12 +1736,12 @@ void func7020()
 
 void func8001()
 {
-    if (var_cha == 2007)
+    if (maze_var9 == 2007)
     {
         giPlayerLock();
         giClearUiTimer();
         func2004();
-        var_cha = 0;
+        maze_var9 = 0;
     }
 }
 

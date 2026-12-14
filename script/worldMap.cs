@@ -516,7 +516,7 @@ void M11()
 
 void M13()
 {
-    if (global_mvar > 140100 || npc_e != 1 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
+    if (global_mvar > 140100 || var_zi != 1 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
     {
         giArenaLoad("M13", "1", "", true);
         giPlayerCurrentSetPos(-1995.0, -182.0, 4668.0);

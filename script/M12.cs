@@ -241,7 +241,7 @@ void func2001()
 
 void func3001()
 {
-    if (global_mvar <= 101400 && global_mvar >= 91400 && npc_d == 1 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
+    if (global_mvar <= 101400 && global_mvar >= 91400 && var_feng == 1 /* 第二章 / 6-4-5.神农仆众 / 回昆仑琼华派 / 梭罗树仙 */)
     {
         giMonsterStopPursuit();
         giPlayerLock();
@@ -346,7 +346,7 @@ void func3001()
         giPlayerCurrentSetVisible(true);
         giPlayerCurrentSetPos(2196.9, 284.3, 1725.8);
         giPlayerCurrentSetAng(122.0);
-        npc_d = 2;
+        var_feng = 2;
         giShowSignpost();
         giIMMEnd();
         giCameraSetMode(0, true);
@@ -361,7 +361,7 @@ void func3001()
 
 void func7001()
 {
-    if (var_shu == 0)
+    if (maze_var1 == 0)
     {
         giPlayerLock();
         giCameraPrepare("viewBox");
@@ -378,7 +378,7 @@ void func7001()
         giCameraAutoSeek(true);
         giCameraSeekToPlayer();
         giFlushTailYAngle();
-        var_shu = 1;
+        maze_var1 = 1;
         giPlayerUnLock();
     }
 }

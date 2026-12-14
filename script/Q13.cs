@@ -3,7 +3,7 @@
 
 void Q13_Q13_init()
 {
-    if (global_mvar <= 140100 && npc_e == 0 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
+    if (global_mvar <= 140100 && var_zi == 0 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
     {
         giNpcSetPos("SN001", 1385.6, 139.4, -1367.2);
         giNpcSetAng("SN001", 146.0);
@@ -704,7 +704,7 @@ void func2002()
 
 void func3001()
 {
-    if (global_mvar <= 140100 && npc_e == 0 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
+    if (global_mvar <= 140100 && var_zi == 0 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
     {
         giPlayerLock();
         giScriptMusicPlay("P26", 2, 0.0, 0.0);
@@ -870,7 +870,7 @@ void func3001()
         giSetNpcVisible("4018", true);
         giSetObjectVisible("title13", true);
         giCameraSetMode(0, true);
-        npc_e = 1;
+        var_zi = 1;
         giScriptMusicStop(0, 2.5);
         giPlayerUnLock();
         giFlashInBlack(1.5, true);
@@ -1682,9 +1682,9 @@ void func5003()
     giNpcPauseBeh("4045");
     giNpcFaceToCurrentPlayer("4045", true);
     giCurrentPlayerFaceToNpc("4045", true);
-    if (maze_var8 != 0)
+    if (var_shop029 != 0)
     {
-        if (maze_var8 != 1)
+        if (var_shop029 != 1)
         {
             giStartTradeSystem("shop029", "");
         }
@@ -1697,7 +1697,7 @@ void func5003()
                 giWait(2.0);
                 giAddEquipment(3521, true);
                 giWait(2.0);
-                maze_var8 = 2;
+                var_shop029 = 2;
             }
             giStartTradeSystem("shop029", "");
         }
@@ -1782,6 +1782,6 @@ void Buiness_Q13_5003()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        maze_var8 = 1;
+        var_shop029 = 1;
     }
 }

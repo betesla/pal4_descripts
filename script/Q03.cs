@@ -52,7 +52,7 @@ void Q03_Q03S_init()
         giSetObjectVisible("title11", false);
         giEventVolumeVisible("ev_Q03_Q03S_1", false);
     }
-    if (var_shop021 == 1)
+    if (npc_b == 1)
     {
         giSetNpcVisible("4023", false);
     }
@@ -176,7 +176,7 @@ void func1007()
 {
     if (global_mvar != 21800 /* 第一章 / 2-1-6.初涉红尘 / 等待菱纱 */)
     {
-        if ((global_mvar < 100100 && global_mvar >= 90100 || global_mvar <= 101500 && global_mvar >= 100200) && var_zhu != 0 || global_mvar < 100200 && (global_mvar < 90100 || global_mvar >= 100100) || global_mvar > 101500 /* 第二章 / 6-3-3.义结金兰 / 歇息一晚 */)
+        if ((global_mvar < 100100 && global_mvar >= 90100 || global_mvar <= 101500 && global_mvar >= 100200) && var_yan != 0 || global_mvar < 100200 && (global_mvar < 90100 || global_mvar >= 100100) || global_mvar > 101500 /* 第二章 / 6-3-3.义结金兰 / 歇息一晚 */)
         {
             giArenaLoad("Q03", "SN06", "", true);
             giPlayerCurrentSetPos(-73.9, 1.0, 103.0);
@@ -3746,7 +3746,7 @@ void func2099()
 
 void func3001()
 {
-    if ((global_mvar < 100100 && global_mvar >= 90100 || global_mvar <= 101500 && global_mvar >= 100200) && var_zhu == 0 /* 第二章 / 6-3-3.义结金兰 / 歇息一晚 */)
+    if ((global_mvar < 100100 && global_mvar >= 90100 || global_mvar <= 101500 && global_mvar >= 100200) && var_yan == 0 /* 第二章 / 6-3-3.义结金兰 / 歇息一晚 */)
     {
         giPlayerLock();
         giScriptMusicPlay("P72", 2, 0.0, 0.0);
@@ -3823,7 +3823,7 @@ void func3001()
         giIMMBegin();
         giPlayerSetVisible(3, false);
         giPlayerCurrentSetAng(0.0);
-        var_zhu = 1;
+        var_yan = 1;
         giSetNpcVisible("4005", true);
         giSetObjectVisible("sound001", true);
         giIMMEnd();
@@ -4576,7 +4576,7 @@ void func4022()
 
 void func4023()
 {
-    if (global_mvar <= 40100 && var_shop021 == 0 /* 第一章 / 3-1-1.少年行 / 门口会合 */)
+    if (global_mvar <= 40100 && npc_b == 0 /* 第一章 / 3-1-1.少年行 / 门口会合 */)
     {
         giPlayerLock();
         giFlashOutBlack(1.0, true, true);
@@ -4610,7 +4610,7 @@ void func4023()
         giSetPortrait("101C", true);
         giTalk("云天河：……？", "40445; 40632; 41503; 41617; 41674; 41736; 41924; 42558; 42636; 43483; 44255; 46035");
         giFlashOutBlack(1.0, true, true);
-        var_shop021 = 1;
+        npc_b = 1;
         giFlushTailYAngle();
         giCameraAutoSeek(true);
         giCameraSetMode(0, true);
@@ -5750,16 +5750,16 @@ void func5004()
     giNpcPauseBeh("4061");
     giNpcFaceToCurrentPlayer("4061", true);
     giCurrentPlayerFaceToNpc("4061", true);
-    if (global_mvar < 90100 || var_shop006 != 0 /* 第二章 / 5-3-3.三寒器 / 前往即墨 / 三件寒器 */)
+    if (global_mvar < 90100 || var_shop021 != 0 /* 第二章 / 5-3-3.三寒器 / 前往即墨 / 三件寒器 */)
     {
-        if (var_shop006 != 2)
+        if (var_shop021 != 2)
         {
             giStartTradeSystem("shop021", "");
         }
         else
         {
             giTalk("刘铁山：唉……我早知道，她是不愿意离开即墨的……罢了、罢了，这些玉石是我云游各地时收集的，全都是铸剑的良材，可笑自己还都当宝贝似的舍不得卖，其实除了懂得铸剑的人之外，谁还知道这些石头的珍贵呢……", "");
-            var_shop006 = 3;
+            var_shop021 = 3;
             giDelProperty(3167, 1, true);
             giWait(2.0);
             gi2DSoundPlay("WA06", 1);
@@ -5841,9 +5841,9 @@ void func5007()
     giNpcPauseBeh("4080");
     giNpcFaceToCurrentPlayer("4080", true);
     giCurrentPlayerFaceToNpc("4080", true);
-    if (global_mvar < 90100 || var_shop026 != 0 /* 第二章 / 5-3-3.三寒器 / 前往即墨 / 三件寒器 */)
+    if (global_mvar < 90100 || var_shop032 != 0 /* 第二章 / 5-3-3.三寒器 / 前往即墨 / 三件寒器 */)
     {
-        if (var_shop026 != 1)
+        if (var_shop032 != 1)
         {
             giStartTradeSystem("shop032", "");
         }
@@ -5876,7 +5876,7 @@ void func5007()
                 giWait(2.0);
                 giAddEquipment(3685, true);
                 giWait(2.0);
-                var_shop026 = 2;
+                var_shop032 = 2;
             }
             giStartTradeSystem("shop032", "");
         }
@@ -5898,7 +5898,7 @@ void Buiness_Q03_5007()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        var_shop026 = 1;
+        var_shop032 = 1;
     }
 }
 
@@ -5910,7 +5910,7 @@ void Buiness_Q03_5004()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        var_shop006 = 1;
+        var_shop021 = 1;
         giAddProperty(3167, 1, true);
         giWait(2.0);
     }

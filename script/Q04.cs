@@ -5,11 +5,11 @@ void Q04_Q04C_init()
 {
     LL_001(global_mvar);
     giGOMTouch("MO003");
-    if (global_mvar < 50300 || global_mvar > 51200 || npc_a != 0 /* 第一章 / 3-3-2.弦歌问情 / 客栈休息 */)
+    if (global_mvar < 50300 || global_mvar > 51200 || var_shu != 0 /* 第一章 / 3-3-2.弦歌问情 / 客栈休息 */)
     {
-        if (global_mvar < 50300 || global_mvar > 51200 || npc_a != 0 || npc_a != 1 /* 第一章 / 3-3-2.弦歌问情 / 客栈休息 */)
+        if (global_mvar < 50300 || global_mvar > 51200 || var_shu != 0 || var_shu != 1 /* 第一章 / 3-3-2.弦歌问情 / 客栈休息 */)
         {
-            if ((global_mvar < 50300 || global_mvar > 51200 || npc_a != 0 || npc_a != 1) && npc_a == 2 /* 第一章 / 3-3-2.弦歌问情 / 客栈休息 */)
+            if ((global_mvar < 50300 || global_mvar > 51200 || var_shu != 0 || var_shu != 1) && var_shu == 2 /* 第一章 / 3-3-2.弦歌问情 / 客栈休息 */)
             {
                 giSetObjectVisible("SO002", true);
                 giSetObjectVisible("SO003", true);
@@ -30,9 +30,9 @@ void Q04_Q04C_init()
         giSetNpcVisible("SO001", true);
         giSetObjectVisible("SO001", true);
     }
-    if (global_mvar < 50300 || global_mvar > 51200 || npc_g != 0 /* 第一章 / 3-3-2.弦歌问情 / 客栈休息 */)
+    if (global_mvar < 50300 || global_mvar > 51200 || var_ming != 0 /* 第一章 / 3-3-2.弦歌问情 / 客栈休息 */)
     {
-            if (global_mvar >= 120100 && npc_g == 5 /* 第二章 / 7-2-3.相争难休 / 送寒器回琼华 */)
+            if (global_mvar >= 120100 && var_ming == 5 /* 第二章 / 7-2-3.相争难休 / 送寒器回琼华 */)
             {
                 giSetNpcVisible("SN009", true);
                 giSetObjectVisible("title14", false);
@@ -43,7 +43,7 @@ void Q04_Q04C_init()
         giSetNpcVisible("SN007", true);
         giSetNpcVisible("SN008", true);
     }
-    if (global_mvar < 50300 || global_mvar > 51200 && npc_g == 0 /* 第一章 / 3-3-2.弦歌问情 / 客栈休息 */)
+    if (global_mvar < 50300 || global_mvar > 51200 && var_ming == 0 /* 第一章 / 3-3-2.弦歌问情 / 客栈休息 */)
     {
         giEventVolumeVisible("ev_Q04_Q04C_16", false);
         giSetObjectVisible("title14", false);
@@ -178,7 +178,7 @@ void Q04_HN01_init()
 
 void Q04_CN03_init()
 {
-    if (global_mvar < 90100 && var_shop012 != 1 /* 第二章 / 5-3-3.三寒器 / 前往即墨 / 三件寒器 */)
+    if (global_mvar < 90100 && npc_c != 1 /* 第二章 / 5-3-3.三寒器 / 前往即墨 / 三件寒器 */)
     {
         giArenaReadyRestore();
     }
@@ -191,9 +191,9 @@ void Q04_CN03_init()
 
 void Q04_CN22_init()
 {
-    if (npc_g != 3)
+    if (var_ming != 3)
     {
-        if (global_mvar >= 120100 && npc_g == 4 || npc_g < 3 || npc_g >= 5 /* 第二章 / 7-2-3.相争难休 / 送寒器回琼华 */)
+        if (global_mvar >= 120100 && var_ming == 4 || var_ming < 3 || var_ming >= 5 /* 第二章 / 7-2-3.相争难休 / 送寒器回琼华 */)
         {
             giArenaReadyRestore();
         }
@@ -233,7 +233,7 @@ void LL_001(int arg0)
         giSetNpcVisible("4051", false);
         giSetNpcVisible("4052", false);
     }
-    if (var_shop012 == 1)
+    if (npc_c == 1)
     {
         giSetNpcVisible("4021", false);
     }
@@ -259,7 +259,7 @@ void func1002()
 
 void func1003()
 {
-    if (npc_a != 2)
+    if (var_shu != 2)
     {
         giArenaLoad("Q04", "CN02", "", true);
         giPlayerCurrentSetPos(12.7, 7.6, 229.0);
@@ -401,7 +401,7 @@ void func1016()
 
 void func1017()
 {
-    if (var_zhu != 1)
+    if (var_yan != 1)
     {
         giArenaLoad("Q04", "CN07", "", true);
         giPlayerCurrentSetPos(13.7, 0.7, 132.4);
@@ -2448,7 +2448,7 @@ void func2007()
     giSetNpcVisible("4020", true);
     global_mvar = 51200; // 0x0000C800, 第一章 / 3-3-6.弦歌问情 / 城门会合
     giIMMEnd();
-    if (var_shop012 == 0)
+    if (npc_c == 0)
     {
         giSetNpcVisible("4021", true);
     }
@@ -2709,7 +2709,7 @@ void func2014()
 
 void func3001()
 {
-    if (global_mvar <= 51200 && global_mvar >= 50300 && npc_a == 0 /* 第一章 / 3-3-6.弦歌问情 / 城门会合 */)
+    if (global_mvar <= 51200 && global_mvar >= 50300 && var_shu == 0 /* 第一章 / 3-3-6.弦歌问情 / 城门会合 */)
     {
         giPlayerLock();
         giScriptMusicPlay("P23", 2, 0.0, 0.0);
@@ -2848,7 +2848,7 @@ void func3001()
         giCameraSeekToPlayer();
         giFlushTailYAngle();
         giSetObjectVisible("title11", true);
-        npc_a = 1;
+        var_shu = 1;
         giScriptMusicStop(0, 2.5);
         giPlayerUnLock();
         giFlashInBlack(1.5, true);
@@ -2857,7 +2857,7 @@ void func3001()
 
 void func3002()
 {
-    if (npc_a == 1)
+    if (var_shu == 1)
     {
         giPlayerLock();
         giFlashOutBlack(1.5, true, true);
@@ -3097,7 +3097,7 @@ void func3002()
         giCameraSetMode(0, true);
         giCameraSeekToPlayer();
         giFlushTailYAngle();
-        npc_a = 2;
+        var_shu = 2;
         giPlayerUnLock();
         giFlashInBlack(1.5, true);
     }
@@ -3105,7 +3105,7 @@ void func3002()
 
 void func3003()
 {
-    if (npc_a == 2)
+    if (var_shu == 2)
     {
         giPlayerLock();
         giScriptMusicPlay("P24", 2, 0.0, 0.0);
@@ -3318,7 +3318,7 @@ void func3003()
         giPlayerCurrentSetAng(0.0);
         giCameraSetMode(2, true);
         giCameraSeekToPlayer();
-        npc_a = 3;
+        var_shu = 3;
         giAddPlayerFavor(0, 1, 30);
         giScriptMusicStop(0, 2.5);
         giPlayerUnLock();
@@ -3328,7 +3328,7 @@ void func3003()
 
 void func3004()
 {
-    if ((global_mvar < 120100 && npc_g == 4 || npc_g != 4 && npc_g != 7) && global_mvar >= 120100 && npc_g == 5 || global_mvar >= 120100 && npc_g == 4 || npc_g == 7 /* 第二章 / 7-2-3.相争难休 / 送寒器回琼华 */)
+    if ((global_mvar < 120100 && var_ming == 4 || var_ming != 4 && var_ming != 7) && global_mvar >= 120100 && var_ming == 5 || global_mvar >= 120100 && var_ming == 4 || var_ming == 7 /* 第二章 / 7-2-3.相争难休 / 送寒器回琼华 */)
     {
         if (global_mvar <= 120500 /* 第三章 / 7-4-4.仙妖乱 / 寻找梦璃 */)
         {
@@ -3351,7 +3351,7 @@ void func3004()
             giPlayerUnLock();
         }
     }
-    if (global_mvar <= 51200 && global_mvar >= 50300 && npc_g == 0 /* 第一章 / 3-3-6.弦歌问情 / 城门会合 */)
+    if (global_mvar <= 51200 && global_mvar >= 50300 && var_ming == 0 /* 第一章 / 3-3-6.弦歌问情 / 城门会合 */)
     {
         giPlayerLock();
         giScriptMusicPlay("P25", 0, 0.0, 0.0);
@@ -3414,7 +3414,7 @@ void func3004()
         giPlayerSetVisible(0, false);
         giSetNpcVisible("SN007", false);
         giSetNpcVisible("SN008", false);
-        npc_g = 1;
+        var_ming = 1;
         giArenaLoad("Q04", "CN22", "", true);
         giCameraSetCollide(false);
         giCameraAutoSeek(false);
@@ -3492,10 +3492,10 @@ void func3004()
         giPlayerDoAction(2, "J12", 1, true);
         giEffectDetachFromPlayer(2);
         giFlashOutWhite(1.5, true, true);
-        npc_g = 2;
+        var_ming = 2;
         giArenaLoad("M13", "1", "", true);
     }
-    if (npc_g == 5)
+    if (var_ming == 5)
     {
         giPlayerLock();
         giScriptMusicPlay("P35", 0, 0.0, 0.0);
@@ -3535,7 +3535,7 @@ void func3004()
         giTalk("钟伯：当然，请随我进屋……", "");
         giWait(0.5);
         giFlashOutBlack(1.5, true, true);
-        npc_g = 6;
+        var_ming = 6;
         giArenaLoad("Q04", "CN22", "", true);
         giPlayerLock();
         giCameraSetCollide(false);
@@ -3606,13 +3606,13 @@ void func3004()
         giPlayerCurrentSetAng(178.0);
         giCameraSetMode(0, true);
         giArenaReady();
-        npc_g = 7;
+        var_ming = 7;
         giSetObjectVisible("title14", false);
         giFlashInBlack(1.5, true);
         giScriptMusicStop(1, 2.5);
         giPlayerUnLock();
     }
-    if (global_mvar < 100200 && global_mvar >= 91300 && npc_g == 5 /* 第二章 / 6-3-4.义结金兰 / 炎帝神农洞 */)
+    if (global_mvar < 100200 && global_mvar >= 91300 && var_ming == 5 /* 第二章 / 6-3-4.义结金兰 / 炎帝神农洞 */)
     {
         giPlayerLock();
         giPlayerCurrentWalkTo(2814.6, -1.6, 2141.7, true);
@@ -3626,7 +3626,7 @@ void func3004()
 
 void func3005()
 {
-    if (npc_g == 3)
+    if (var_ming == 3)
     {
         giPlayerLock();
         giCameraSetCollide(false);
@@ -3727,7 +3727,7 @@ void func3005()
         giPlayerSetVisible(0, false);
         giPlayerSetVisible(2, false);
         giPlayerCurrentSetVisible(true);
-        npc_g = 4;
+        var_ming = 4;
         giArenaLoad("Q04", "Q04C", "", true);
         giPlayerCurrentSetPos(2814.6, 1.4, 2508.0);
         giPlayerCurrentSetAng(180.0);
@@ -3770,7 +3770,7 @@ void func3007()
 
 void func3008()
 {
-    if (var_zhu == 1)
+    if (var_yan == 1)
     {
         giPlayerLock();
         giFlashOutBlack(1.5, true, true);
@@ -3968,7 +3968,7 @@ void func3008()
         giPlayerSetVisible(3, false);
         giSetNpcVisible("SN001", false);
         giSetNpcVisible("SN002", false);
-        var_zhu = 2;
+        var_yan = 2;
         giIMMEnd();
         giCameraSetCollide(true);
         giCameraAutoSeek(true);
@@ -4483,7 +4483,7 @@ void func4019()
     giPlayerLock();
     giCurrentPlayerFaceToNpc("4019", true);
     giNpcFaceToCurrentPlayer("4019", true);
-    if (var_shop035 != 1)
+    if (var_shop010 != 1)
     {
         if (global_mvar >= 90100 /* 第二章 / 5-3-3.三寒器 / 前往即墨 / 三件寒器 */)
         {
@@ -4512,7 +4512,7 @@ void func4019()
     {
         giTalk("云遥庆：我也知道自己对不起娘子，可是那倚栏歌榭的玉芙蓉实在太迷人，上回卖茶叶的钱，都在歌榭花完啦！", "");
         giTalk("云遥庆：不过，最近茶叶的价格忽然涨了，<colour red=255 green=187 blue=0 alpha=255>麻烦你回去告诉我娘子</colour><dc0>，再做一笔大买卖，我就立即动身回村！</dc0>", "");
-        var_shop035 = 2;
+        var_shop010 = 2;
     }
     giNpcResetDir("4019");
     giNpcResumeBeh("4019");
@@ -4535,7 +4535,7 @@ void func4020()
     {
         giTalk("张玉太：我师父说过，三十年前，有一位名满江湖的铁琴女侠，练就一身好武艺不算，还弹得一手好琴，我猜那琴姬就是这位铁琴女侠的后辈弟子！", "");
     }
-    else if (global_mvar < 50300 || var_shop012 != 0 /* 第一章 / 3-3-2.弦歌问情 / 客栈休息 */)
+    else if (global_mvar < 50300 || npc_c != 0 /* 第一章 / 3-3-2.弦歌问情 / 客栈休息 */)
     {
         giRandTalkRelease();
         giRandTalkPush("张玉太：其实千佛塔上守舍利的武僧也没什么了不起，只要是单打独斗，他们没一个能赢得了我手中这柄宝剑！");
@@ -4571,7 +4571,7 @@ void func4020()
         giFlashOutBlack(1.0, true, true);
         giNpcEndMove("4021");
         giSetNpcVisible("4021", false);
-        var_shop012 = 1;
+        npc_c = 1;
         giFlushTailYAngle();
         giCameraAutoSeek(true);
         giCameraSetMode(2, true);
@@ -6646,9 +6646,9 @@ void func5003()
     giNpcPauseBeh("4084");
     giNpcFaceToCurrentPlayer("4084", true);
     giCurrentPlayerFaceToNpc("4084", true);
-    if (var_shop027 != 0)
+    if (var_shop012 != 0)
     {
-        if (var_shop027 != 1)
+        if (var_shop012 != 1)
         {
             giStartTradeSystem("shop012", "");
         }
@@ -6661,7 +6661,7 @@ void func5003()
                 giWait(2.0);
                 giAddEquipment(3563, true);
                 giWait(2.0);
-                var_shop027 = 2;
+                var_shop012 = 2;
             }
             giStartTradeSystem("shop012", "");
         }
@@ -6777,6 +6777,6 @@ void Buiness_Q04_5003()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        var_shop027 = 1;
+        var_shop012 = 1;
     }
 }

@@ -112,7 +112,7 @@ void EarthBall()
 {
     int leader_player_id = 0;
 
-    if (global_mvar >= 140100 || var_yan != 1 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
+    if (global_mvar >= 140100 || maze_var8 != 1 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
     {
         giPlayerLock();
         giFlashOutBlack(1.0, true, true);
@@ -1286,10 +1286,10 @@ void func7001()
 
 void func7002()
 {
-    if (global_mvar < 140100 && var_yan == 0 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
+    if (global_mvar < 140100 && maze_var8 == 0 /* 第三章 / 8-3-3.心愿 / 前往妖界 / 亘古神陵 */)
     {
         giPlayerLock();
-        var_yan = 1;
+        maze_var8 = 1;
         giCameraSetCollide(false);
         giFlashOutBlack(1.0, true, true);
         giCameraPrepare("viewClose");

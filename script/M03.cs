@@ -2057,7 +2057,7 @@ void func2006()
 
 void func3001()
 {
-    if (var_shop025 == 0)
+    if (var_zhu == 0)
     {
         giPlayerLock();
         giTimeScriptTerminate();
@@ -2086,7 +2086,7 @@ void func3001()
         giPlayerCurrentSetVisible(true);
         giPlayerCurrentSetPos(140.3, -107.6, -1488.2);
         giPlayerCurrentSetAng(234.0);
-        var_shop025 = 1;
+        var_zhu = 1;
         giTimeScript(180.0, "func9001");
         giPlayerUnLock();
         giCameraSetMode(5, true);

@@ -5,13 +5,13 @@ void M19_1_init()
 {
     giTimeScript(180.0, "func9001");
     giOpenWeather(7);
-    if (npc_b <= 3 && npc_b >= 2)
+    if (var_xia <= 3 && var_xia >= 2)
     {
         giSetObjectVisible("SO001", true);
         giSetObjectVisible("SO002", true);
         giSetNpcVisible("SN001", true);
     }
-    if (npc_b < 2 || npc_b >= 4)
+    if (var_xia < 2 || var_xia >= 4)
     {
         giEventVolumeVisible("ev_M19_1_6", false);
     }
@@ -1785,7 +1785,7 @@ void func2002()
 
 void func3001()
 {
-    if (npc_b == 2)
+    if (var_xia == 2)
     {
         giPlayerLock();
         giScriptMusicPlay("P36", 2, 0.0, 0.0);
@@ -1952,7 +1952,7 @@ void func3001()
         giSetObjectVisible("save1", false);
         giIMMEnd();
         giCameraSetMode(5, true);
-        npc_b = 3;
+        var_xia = 3;
         giTimeScript(180.0, "func9001");
         giScriptMusicStop(1, 2.5);
         giPlayerUnLock();

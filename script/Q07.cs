@@ -1616,9 +1616,9 @@ void func5001()
     giNpcPauseBeh("5001");
     giNpcFaceToCurrentPlayer("5001", true);
     giCurrentPlayerFaceToNpc("5001", true);
-    if (maze_var1 != 0)
+    if (var_shop025 != 0)
     {
-        if (maze_var1 != 1)
+        if (var_shop025 != 1)
         {
             giStartTradeSystem("shop025", "");
         }
@@ -1627,7 +1627,7 @@ void func5001()
             if (giCheckPackProperty(3155, 1))
             {
                 giTalk("李元勇：啊！是我的月长石！太好了！小兄弟你真是了不起！这回我终于没什么牵挂了，再过几天就离开这个荒村，不过铺子里还有些矿石，如果你有需要，我可以卖给你。", "");
-                maze_var1 = 2;
+                var_shop025 = 2;
                 giDelProperty(3155, 1, true);
                 giWait(2.0);
                 gi2DSoundPlay("WA06", 1);
@@ -1673,6 +1673,6 @@ void Buiness_Q07_5001()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        maze_var1 = 1;
+        var_shop025 = 1;
     }
 }

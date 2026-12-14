@@ -23,7 +23,7 @@ void M15_1_init()
     {
         giEventVolumeVisible("D", false);
     }
-    if (npc_f > 0)
+    if (var_mo > 0)
     {
         giSetObjectVisible("SO001", false);
     }
@@ -1248,7 +1248,7 @@ void func2003()
 
 void func3001()
 {
-    if (npc_f == 0)
+    if (var_mo == 0)
     {
         giMonsterStopPursuit();
         giHideGASkillObject();
@@ -1476,7 +1476,7 @@ void func3001()
         giPlayerCurrentSetAng(52.0);
         giCameraSetMode(5, true);
         giFlushTailYAngle();
-        npc_f = 1;
+        var_mo = 1;
         giTimeScript(180.0, "func9001");
         giAddPlayerFavor(0, 3, 20);
         giAddPlayerFavor(1, 3, 15);

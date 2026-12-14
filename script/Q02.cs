@@ -40,7 +40,7 @@ void Q02_N10b_init()
     }
     else
     {
-        if (var_shop032 == 1)
+        if (npc_a == 1)
         {
             giSetNpcVisible("4014", false);
         }
@@ -287,7 +287,7 @@ void func1016()
 
 void func1017()
 {
-    if (global_mvar >= 90100 || var_shop032 != 0 /* 第二章 / 5-3-3.三寒器 / 前往即墨 / 三件寒器 */)
+    if (global_mvar >= 90100 || npc_a != 0 /* 第二章 / 5-3-3.三寒器 / 前往即墨 / 三件寒器 */)
     {
         giArenaLoad("Q02", "N10", "N10b", true);
         giPlayerCurrentSetPos(-51.5, 0.1, 22.7);
@@ -1914,7 +1914,7 @@ void func4100()
 {
     if (global_mvar < 90100 /* 第二章 / 5-3-3.三寒器 / 前往即墨 / 三件寒器 */)
     {
-        if (var_shop032 == 0)
+        if (npc_a == 0)
         {
             giPlayerLock();
             giFlashOutBlack(0.5, true, true);
@@ -1952,7 +1952,7 @@ void func4100()
             giPlayerDoAction(0, "J14", 1, true);
             giWait(0.5);
             giFlashOutBlack(1.0, true, true);
-            var_shop032 = 1;
+            npc_a = 1;
             giCameraSetMode(2, true);
             giFlashInBlack(1.0, true);
             giPlayerUnLock();
@@ -2114,9 +2114,9 @@ void func5001()
     giNpcPauseBeh("4021");
     giNpcFaceToCurrentPlayer("4021", true);
     giCurrentPlayerFaceToNpc("4021", true);
-    if (var_shop035 != 0)
+    if (var_shop010 != 0)
     {
-        if (var_shop035 != 2)
+        if (var_shop010 != 2)
         {
             giStartTradeSystem("shop010", "");
         }
@@ -2128,7 +2128,7 @@ void func5001()
             giWait(2.0);
             giAddEquipment(3687, true);
             giWait(2.0);
-            var_shop035 = 3;
+            var_shop010 = 3;
             giStartTradeSystem("shop010", "");
         }
     }
@@ -2159,9 +2159,9 @@ void func5003()
     giNpcPauseBeh("4012");
     giNpcFaceToCurrentPlayer("4012", true);
     giCurrentPlayerFaceToNpc("4012", true);
-    if (var_shop005 != 0)
+    if (var_shop031 != 0)
     {
-        if (var_shop005 != 1)
+        if (var_shop031 != 1)
         {
             giStartTradeSystem("shop031", "");
         }
@@ -2176,7 +2176,7 @@ void func5003()
                 giWait(2.0);
                 giAddProperty(3018, 30, true);
                 giWait(2.0);
-                var_shop005 = 2;
+                var_shop031 = 2;
             }
             giStartTradeSystem("shop031", "");
         }
@@ -2198,7 +2198,7 @@ void Buiness_Q02_5001()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        var_shop035 = 1;
+        var_shop010 = 1;
     }
 }
 
@@ -2210,6 +2210,6 @@ void Buiness_Q02_5003()
     quest_dialog_result = giGetQuestDialogResult();
     if (quest_dialog_result == 1)
     {
-        var_shop005 = 1;
+        var_shop031 = 1;
     }
 }
