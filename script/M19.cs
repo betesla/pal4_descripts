@@ -234,7 +234,7 @@ void func2001()
         giPlayerOutTeam(1, false);
         giPlayerOutTeam(2, false);
         giIMMEnd();
-        giAddCombatMonster(2573, 1);
+        giAddCombatMonster(2726, 1);
         giConfigCombatBgm("P40");
         giConfigCombatCamera("CA6");
         giConfigCombatGroundCamera("CA12");
